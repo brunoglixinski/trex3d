@@ -27,3 +27,44 @@ def multiplica(A, B):
         C.append(linha)
 
     return C
+
+def translacao(tx, ty, tz):
+    M = identidade()
+    M[0][3] = tx
+    M[1][3] = ty
+    M[2][3] = tz
+    return M
+
+def escala(sx, sy, sz):
+    M = identidade()
+    M[0][0] = sx
+    M[1][1] = sy
+    M[2][2] = sz
+    return M
+
+def rotacao_z(ang):
+    M = identidade()
+    rad = math.radians(ang)
+    M[0][0] = math.cos(rad)
+    M[0][1] = -math.sin(rad)
+    M[1][0] = math.sin(rad)
+    M[1][1] = math.cos(rad)
+    return M
+
+def rotacao_y(ang):
+    M = identidade()
+    rad = math.radians(ang)
+    M[0][0] = math.cos(rad)
+    M[0][2] = math.sin(rad)
+    M[2][0] = -math.sin(rad)
+    M[2][2] = math.cos(rad)
+    return M
+
+def rotacao_x(ang):
+    M = identidade()
+    rad = math.radians(ang)
+    M[1][1] = math.cos(rad)
+    M[1][2] = -math.sin(rad)
+    M[2][1] = math.sin(rad)
+    M[2][2] = math.cos(rad)
+    return M
