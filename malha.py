@@ -73,3 +73,17 @@ def esfera(raio, n_lon = 8, n_lat = 4):
         faces.append([idx(n_lat - 1, j), idx(n_lat - 1, j + 1), polo_sul])
 
     return vertices, faces
+
+def plano(xmin, xmax, zmin, zmax):
+    vertices = [
+        [xmin, 0.0, zmax],  # índice 0
+        [xmax, 0.0, zmax],  # índice 1
+        [xmax, 0.0, zmin],  # índice 2
+        [xmin, 0.0, zmin],  # índice 3
+    ]
+
+    faces = [
+        [0, 1, 2, 3],   # plano
+    ]
+
+    return vertices, faces
