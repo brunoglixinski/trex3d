@@ -108,3 +108,35 @@ def preenchePoligono (ta):
         # Atualiza o xatual de todas as arestas vivas para a linha y + 1
         for a in aet:
             a.avancaScanline()
+
+def preencheSpans (ta):
+    comeco = int(min(ta.keys()))
+    final = int(max(a.ymax for lista in ta.values() for a in lista))
+
+    aet = []
+
+    for y in range(comeco, final):
+        # Adiciona as arestas que "nascem" na scanline y
+        if y in ta:
+            aet.extend(ta[y])
+
+        # Remove as arestas que já chegaram ao fim (ymax <= y)
+        aet = [a for a in aet if a.ymax > y]
+
+        # Ordena a AET pelo menor xatual
+        aet.sort(key=lambda a: a.xatual)
+
+        for i in range(0, len(aet) - 1, 2):
+            # Pega os dois pontos da aresta
+            a1 = aet[i]
+            a2 = aet[i + 1]
+
+            # Preenche o polígono entre os dois pontos
+            x1 = int(a1.xatual)
+            x2 = int(a2.xatual)
+
+            yield (y, x1, x2)
+                
+        # Atualiza o xatual de todas as arestas vivas para a linha y + 1
+        for a in aet:
+            a.avancaScanline()
