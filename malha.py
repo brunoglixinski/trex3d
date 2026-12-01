@@ -1,4 +1,5 @@
-from vetor import subtrai, escala_vetor, produto_vetorial, normaliza
+import math
+from vetor import subtrai, escala_vetor, produto_vetorial, normaliza, produto_escalar
 
 def cubo(lado):
     s = lado / 2.0
@@ -27,6 +28,48 @@ def cubo(lado):
 
 def normal_face(vertices, face):
     a, b, c = vertices[face[0]], vertices[face[1]], vertices[face[2]]
-    ab = subtrai(b ,a)
+    ab = subtrai(b, a)
     ac = subtrai(c, a)
     return normaliza(produto_vetorial(ab, ac))
+
+def esfera(raio, n_lon = 8, n_lat = 4):
+    vertices = []
+    faces = []
+
+    # Polo norte (índice 0)
+    vertices.append([0.0, float(raio), 0.0])
+
+    for i in range(1, n_lat):
+        phi = math.pi * i / n_lat
+        for j in range(0, n_lon):
+            theta = 2 * math.pi * j / n_lon
+            vertices.append([raio*math.sin(phi)*math.cos(theta), raio*math.cos(phi), raio*math.sin(phi)*math.sin(theta)])
+
+    # Polo sul (último índice)
+    vertices.append([0.0, float(-raio), 0.0])
+
+    polo_norte = 0
+    polo_sul = len(vertices) - 1
+
+    def idx(i, j):
+        return 1 + (i - 1) * n_lon + (j % n_lon)
+
+    # parte norte (triângulos)
+    for j in range(n_lon):
+        faces.append([polo_norte, idx(1, j + 1), idx(1, j)])
+
+    # faixas intermediárias (quadrados)
+    for i in range(1, n_lat - 1):
+        for j in range(n_lon):
+            faces.append([
+                idx(i, j),
+                idx(i, j + 1),
+                idx(i + 1, j + 1),
+                idx(i + 1, j),
+            ])
+
+    # parte sul (triângulos)
+    for j in range(n_lon):
+        faces.append([idx(n_lat - 1, j), idx(n_lat - 1, j + 1), polo_sul])
+
+    return vertices, faces
