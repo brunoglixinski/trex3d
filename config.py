@@ -9,16 +9,16 @@ ALTURA = 320            # proporção 2,5:1, parecida com a Figura 2 do enunciad
 FPS = 60
 
 # --- Câmera (Bruninho): ortográfica, quase frontal, levemente de cima ---
-CAM_VRP = (0.0, 1.5, 0.0)       # ponto de referência da vista
+CAM_VRP = (0.0, 2.0, 0.0)      # ponto de referência da vista
 CAM_VUP = (0.0, 1.0, 0.0)
 CAM_ELEVACAO_GRAUS = 20.0       # o quanto a câmera olha "de cima"
-CAM_GIRO_GRAUS = 8.0            # leve giro lateral (mostra uma lateral do cubo)
+CAM_GIRO_GRAUS = 0.0            # leve giro lateral (mostra uma lateral do cubo)
 JANELA_LARGURA = 20.0           # largura visível do mundo, em unidades
 
 # --- Terreno e céu ---
 Y_CHAO = 0.0
-CHAO_X_MIN, CHAO_X_MAX = -14.0, 14.0
-CHAO_Z_MIN, CHAO_Z_MAX = -6.0, 6.0
+CHAO_X_MIN, CHAO_X_MAX = -16.0, 16.0
+CHAO_Z_MIN, CHAO_Z_MAX = -3.0, 10.0
 COR_CEU = (135, 206, 235)
 
 # --- Cubo / T-Rex (Bruninho) ---
