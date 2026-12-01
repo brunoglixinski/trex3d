@@ -1,0 +1,48 @@
+import pygame
+import math
+from config import LARGURA, ALTURA, FPS, COR_CEU, CAM_ELEVACAO_GRAUS, CAM_GIRO_GRAUS, CAM_VRP, JANELA_LARGURA, CAM_VUP, CHAO_X_MIN, CHAO_X_MAX, CHAO_Z_MIN, CHAO_Z_MAX, LADO_CUBO, X_CUBO
+from fillpoly import ponto, criaTabAresta, preencheSpans
+from vetor import subtrai
+from pipeline import matriz_pipeline, base_ocular
+from visibilidade import direcao_observador
+from malha import plano, cubo
+from render import matriz_modelo, desenha_objeto
+
+pygame.init()
+tela = pygame.display.set_mode((LARGURA, ALTURA))
+pygame.display.set_caption("T-Rex 3D")
+relogio = pygame.time.Clock()
+
+rodando = True
+
+e = math.radians(CAM_ELEVACAO_GRAUS)
+g = math.radians(CAM_GIRO_GRAUS)
+d = [math.sin(g)*math.cos(e), math.sin(e), math.cos(g)*math.cos(e)]
+vrp = list(CAM_VRP)
+p = subtrai(vrp, d)
+su = JANELA_LARGURA / 2
+sv = su * ALTURA / LARGURA
+T = matriz_pipeline(vrp, p, list(CAM_VUP), su, sv, -30, 30, 0, LARGURA - 1, 0, ALTURA - 1)
+u, v, n = base_ocular(vrp, p, list(CAM_VUP))
+o = direcao_observador(n)
+
+malha_chao = plano(CHAO_X_MIN, CHAO_X_MAX, CHAO_Z_MIN, CHAO_Z_MAX)
+malha_cubo = cubo(LADO_CUBO)
+M_chao = matriz_modelo((0, 0, 0))
+M_cubo = matriz_modelo((X_CUBO, LADO_CUBO / 2, 0))
+
+while rodando:
+    dt = relogio.tick(FPS) / 1000.0     # segundos desde o quadro anterior
+
+    for evento in pygame.event.get():
+        if evento.type == pygame.QUIT:
+            rodando = False
+
+    tela.fill(COR_CEU)
+
+    desenha_objeto(tela, malha_chao, M_chao, T, o, (222, 184, 135))
+    desenha_objeto(tela, malha_cubo, M_cubo, T, o, (120, 120, 120))
+
+    pygame.display.flip()
+
+pygame.quit()
