@@ -18,4 +18,6 @@ def modulo(a):
     return math.sqrt(sum(a[i] ** 2 for i in range(len(a))))
 
 def normaliza(a):
+    if modulo(a) == 0:
+        raise ValueError("Não pode normalizar o vetor nulo.")
     return [a[i] / modulo(a) for i in range(len(a))]
