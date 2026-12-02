@@ -34,6 +34,11 @@ M_chao = matriz_modelo((0, 0, 0))
 malha_esfera = esfera(RAIO_ESFERA)
 malha_sol = esfera(RAIO_SOL)
 
+MAT_CUBO   = {"cor": (120, 120, 120), "ka": 0.25, "kd": 0.75, "ks": 0.4,  "brilho": 20}
+MAT_CHAO   = {"cor": (222, 184, 135), "ka": 0.30, "kd": 0.70, "ks": 0.05, "brilho": 5}
+MAT_ESFERA = {"cor": (40, 140, 40),   "ka": 0.25, "kd": 0.75, "ks": 0.6,  "brilho": 30}
+MAT_SOL    = {"cor": (255, 220, 0)}
+
 jogo = Jogo()
 
 while rodando:
@@ -47,6 +52,8 @@ while rodando:
 
     jogo.atualiza(dt)
 
+    pos_luz = jogo.sol.posicao
+
     tela.fill(COR_CEU)
 
     pygame.display.set_caption("T-Rex 3D - " + jogo.estado)
@@ -54,12 +61,12 @@ while rodando:
     M_cubo = matriz_modelo((X_CUBO, LADO_CUBO / 2 + jogo.y, 0))
     M_sol = matriz_modelo(jogo.sol.posicao)
 
-    desenha_objeto(tela, malha_sol, M_sol, T, o, (255, 220, 0), iluminado = False)
-    desenha_objeto(tela, malha_chao, M_chao, T, o, (222, 184, 135))
+    desenha_objeto(tela, malha_sol, M_sol, T, o, MAT_SOL, pos_luz, iluminado = False)
+    desenha_objeto(tela, malha_chao, M_chao, T, o, MAT_CHAO, pos_luz)
     for ob in jogo.obstaculos:
         M_ob = matriz_modelo((ob["x"], ob["y"], 0), ob["angulo"])
-        desenha_objeto(tela, malha_esfera, M_ob, T, o, (40, 140, 40))
-    desenha_objeto(tela, malha_cubo, M_cubo, T, o, (120, 120, 120))
+        desenha_objeto(tela, malha_esfera, M_ob, T, o, MAT_ESFERA, pos_luz)
+    desenha_objeto(tela, malha_cubo, M_cubo, T, o, MAT_CUBO, pos_luz)
 
     pygame.display.flip()
 
