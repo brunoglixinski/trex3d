@@ -3,6 +3,7 @@ from vetor import normaliza, produto_escalar
 from malha import normal_face
 from visibilidade import face_visivel
 from fillpoly import ponto, criaTabAresta, preencheSpans
+from stubs_maila import cor_face  # TROCAR por iluminacao quando a Maila entregar
 
 def matriz_modelo(pos, ang=0.0, esc=1.0):
     return multiplica(translacao(pos[0], pos[1], pos[2]),multiplica(rotacao_z(ang), escala(esc, esc, esc)))
@@ -14,24 +15,20 @@ def transforma_malha(vertices, M):
 
     return resultado
 
-def cor_provisoria(normal, cor_base):
-    luz = normaliza([0.3, 0.8, 0.5])                         # luz fixa, só para teste
-    k = 0.3 + 0.7 * max(0.0, produto_escalar(normal, luz))   # ambiente + difuso
-    return tuple(min(255, int(c * k)) for c in cor_base)
-
-def desenha_objeto(tela, malha, M_modelo, T, o, cor_base, iluminado = True):
+def desenha_objeto(tela, malha, M_modelo, T, o, material, pos_luz, iluminado = True):
     vertices, faces = malha
     vw = transforma_malha(vertices, M_modelo)
     for f in faces:
         n = normal_face(vw, f)
         if not face_visivel(n, o):
             continue
+        centro = [sum(vw[i][k] for i in f) / len(f) for k in range(3)]
 
         pts = []
         for i in f:
             xs, ys, zs = aplica(T, vw[i])
             pts.append(ponto(round(xs), round(ys)))
-        cor = cor_provisoria(n, cor_base) if iluminado else cor_base
+        cor = cor_face(n, centro, pos_luz, o, material) if iluminado else material["cor"]
         ta = criaTabAresta(pts)
         if not ta:
             continue
