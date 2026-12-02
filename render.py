@@ -19,7 +19,7 @@ def cor_provisoria(normal, cor_base):
     k = 0.3 + 0.7 * max(0.0, produto_escalar(normal, luz))   # ambiente + difuso
     return tuple(min(255, int(c * k)) for c in cor_base)
 
-def desenha_objeto(tela, malha, M_modelo, T, o, cor_base):
+def desenha_objeto(tela, malha, M_modelo, T, o, cor_base, iluminado = True):
     vertices, faces = malha
     vw = transforma_malha(vertices, M_modelo)
     for f in faces:
@@ -31,7 +31,7 @@ def desenha_objeto(tela, malha, M_modelo, T, o, cor_base):
         for i in f:
             xs, ys, zs = aplica(T, vw[i])
             pts.append(ponto(round(xs), round(ys)))
-        cor = cor_provisoria(n, cor_base)
+        cor = cor_provisoria(n, cor_base) if iluminado else cor_base
         ta = criaTabAresta(pts)
         if not ta:
             continue
