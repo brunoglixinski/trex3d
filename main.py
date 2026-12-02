@@ -7,6 +7,7 @@ from pipeline import matriz_pipeline, base_ocular
 from visibilidade import direcao_observador
 from malha import plano, cubo
 from render import matriz_modelo, desenha_objeto
+from jogo import Jogo
 
 pygame.init()
 tela = pygame.display.set_mode((LARGURA, ALTURA))
@@ -29,7 +30,9 @@ o = direcao_observador(n)
 malha_chao = plano(CHAO_X_MIN, CHAO_X_MAX, CHAO_Z_MIN, CHAO_Z_MAX)
 malha_cubo = cubo(LADO_CUBO)
 M_chao = matriz_modelo((0, 0, 0))
-M_cubo = matriz_modelo((X_CUBO, LADO_CUBO / 2, 0))
+# M_cubo = matriz_modelo((X_CUBO, LADO_CUBO / 2, 0))
+
+jogo = Jogo()
 
 while rodando:
     dt = relogio.tick(FPS) / 1000.0     # segundos desde o quadro anterior
@@ -37,8 +40,14 @@ while rodando:
     for evento in pygame.event.get():
         if evento.type == pygame.QUIT:
             rodando = False
+        elif evento.type == pygame.KEYDOWN and evento.key == pygame.K_SPACE:
+            jogo.espaco()
+
+    jogo.atualiza(dt)
 
     tela.fill(COR_CEU)
+
+    M_cubo = matriz_modelo((X_CUBO, LADO_CUBO / 2 + jogo.y, 0))
 
     desenha_objeto(tela, malha_chao, M_chao, T, o, (222, 184, 135))
     desenha_objeto(tela, malha_cubo, M_cubo, T, o, (120, 120, 120))
