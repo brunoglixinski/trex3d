@@ -1,11 +1,11 @@
 import pygame
 import math
-from config import LARGURA, ALTURA, FPS, COR_CEU, CAM_ELEVACAO_GRAUS, CAM_GIRO_GRAUS, CAM_VRP, JANELA_LARGURA, CAM_VUP, CHAO_X_MIN, CHAO_X_MAX, CHAO_Z_MIN, CHAO_Z_MAX, LADO_CUBO, X_CUBO
+from config import LARGURA, ALTURA, FPS, COR_CEU, CAM_ELEVACAO_GRAUS, CAM_GIRO_GRAUS, CAM_VRP, JANELA_LARGURA, CAM_VUP, CHAO_X_MIN, CHAO_X_MAX, CHAO_Z_MIN, CHAO_Z_MAX, LADO_CUBO, X_CUBO, RAIO_ESFERA, RAIO_SOL
 from fillpoly import ponto, criaTabAresta, preencheSpans
 from vetor import subtrai
 from pipeline import matriz_pipeline, base_ocular
 from visibilidade import direcao_observador
-from malha import plano, cubo
+from malha import plano, cubo, esfera
 from render import matriz_modelo, desenha_objeto
 from jogo import Jogo
 
@@ -31,6 +31,8 @@ malha_chao = plano(CHAO_X_MIN, CHAO_X_MAX, CHAO_Z_MIN, CHAO_Z_MAX)
 malha_cubo = cubo(LADO_CUBO)
 M_chao = matriz_modelo((0, 0, 0))
 # M_cubo = matriz_modelo((X_CUBO, LADO_CUBO / 2, 0))
+malha_esfera = esfera(RAIO_ESFERA)
+malha_sol = esfera(RAIO_SOL)
 
 jogo = Jogo()
 
@@ -47,9 +49,16 @@ while rodando:
 
     tela.fill(COR_CEU)
 
-    M_cubo = matriz_modelo((X_CUBO, LADO_CUBO / 2 + jogo.y, 0))
+    pygame.display.set_caption("T-Rex 3D - " + jogo.estado)
 
+    M_cubo = matriz_modelo((X_CUBO, LADO_CUBO / 2 + jogo.y, 0))
+    M_sol = matriz_modelo(jogo.sol.posicao)
+
+    desenha_objeto(tela, malha_sol, M_sol, T, o, (255, 220, 0), iluminado = False)
     desenha_objeto(tela, malha_chao, M_chao, T, o, (222, 184, 135))
+    for ob in jogo.obstaculos:
+        M_ob = matriz_modelo((ob["x"], ob["y"], 0), ob["angulo"])
+        desenha_objeto(tela, malha_esfera, M_ob, T, o, (40, 140, 40))
     desenha_objeto(tela, malha_cubo, M_cubo, T, o, (120, 120, 120))
 
     pygame.display.flip()
