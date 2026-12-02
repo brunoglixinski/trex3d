@@ -6,7 +6,7 @@ from vetor import subtrai
 from pipeline import matriz_pipeline, base_ocular
 from visibilidade import direcao_observador
 from malha import plano, cubo, esfera
-from render import matriz_modelo, desenha_objeto
+from render import matriz_modelo, desenha_objeto, desenha_cacto
 from jogo import Jogo
 
 pygame.init()
@@ -38,6 +38,9 @@ MAT_CUBO   = {"cor": (120, 120, 120), "ka": 0.25, "kd": 0.75, "ks": 0.4,  "brilh
 MAT_CHAO   = {"cor": (222, 184, 135), "ka": 0.30, "kd": 0.70, "ks": 0.05, "brilho": 5}
 MAT_ESFERA = {"cor": (40, 140, 40),   "ka": 0.25, "kd": 0.75, "ks": 0.6,  "brilho": 30}
 MAT_SOL    = {"cor": (255, 220, 0)}
+MAT_CACTO = {"cor": (30, 110, 50), "ka": 0.25, "kd": 0.75, "ks": 0.1, "brilho": 10}
+CACTOS = [((-9.0, 0.0, -2.0), 0.8), ((-3.0, 0.0, -2.5), 1.3),
+          ((4.0, 0.0, -2.0), 1.0), ((8.5, 0.0, -2.5), 1.6)]
 
 jogo = Jogo()
 
@@ -63,6 +66,8 @@ while rodando:
 
     desenha_objeto(tela, malha_sol, M_sol, T, o, MAT_SOL, pos_luz, iluminado = False)
     desenha_objeto(tela, malha_chao, M_chao, T, o, MAT_CHAO, pos_luz)
+    for pos, esc in CACTOS:
+        desenha_cacto(tela, malha_cubo, pos, esc, T, o, MAT_CACTO, pos_luz)
     for ob in jogo.obstaculos:
         M_ob = matriz_modelo((ob["x"], ob["y"], 0), ob["angulo"])
         desenha_objeto(tela, malha_esfera, M_ob, T, o, MAT_ESFERA, pos_luz)
