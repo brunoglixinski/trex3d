@@ -3,7 +3,7 @@ from vetor import normaliza, produto_escalar
 from malha import normal_face
 from visibilidade import face_visivel
 from fillpoly import ponto, criaTabAresta, preencheSpans
-from stubs_maila import cor_face  # TROCAR por iluminacao quando a Maila entregar
+from iluminacao import cor_face
 
 PARTES_CACTO = [
     ((0.0, 1.0, 0.0),   (0.4, 2.0, 0.4)),     # tronco

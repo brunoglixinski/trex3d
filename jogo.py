@@ -1,5 +1,7 @@
 from config import VEL_SALTO, GRAVIDADE, X_CUBO, LADO_CUBO
-from stubs_maila import Sol, atualizar_obstaculos, colide_cubo_esfera # trocar pelos arquivos da maila quando possivel
+from sol import Sol
+from colisao import colide_cubo_esfera
+from obstaculos import GerenciadorObstaculos
 from pontuacao import Pontuacao
 
 class Jogo:
@@ -12,7 +14,7 @@ class Jogo:
         self.estado = "inicio"
         self.y = 0.0
         self.vy = 0.0
-        self.obstaculos = []
+        self.gerenciador = GerenciadorObstaculos()
         self.pontuacao.reinicia()
 
     def espaco(self):
@@ -33,8 +35,8 @@ class Jogo:
             if self.y <= 0.0:
                 self.y = 0.0
                 self.vy = 0.0
-        atualizar_obstaculos(self.obstaculos, dt)
-        for ob in self.obstaculos:
-            if colide_cubo_esfera((X_CUBO, LADO_CUBO / 2 + self.y, 0), LADO_CUBO, (ob["x"], ob["y"], 0), ob["raio"]):
+        self.gerenciador.atualizar(dt)
+        for ob in self.gerenciador.obstaculos:
+            if colide_cubo_esfera((X_CUBO, LADO_CUBO / 2 + self.y, 0), LADO_CUBO, ob.posicao, ob.raio):
                 self.estado = "fim"
                 break

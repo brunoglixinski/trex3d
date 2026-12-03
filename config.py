@@ -3,6 +3,8 @@
 # Eixos: x para a direita, y para cima, z para o observador.
 # Os objetos andam no sentido de x decrescente (direita -> esquerda).
 
+import math
+
 # --- Tela ---
 LARGURA = 800
 ALTURA = 320            # proporção 2,5:1, parecida com a Figura 2 do enunciado
@@ -42,3 +44,14 @@ VEL_SOL = 0.4                   # bem mais lento que VEL_JOGO
 SOL_X_INICIO, SOL_X_FIM = 9.0, -9.0
 SOL_Y = 6.0
 SOL_Z = 5.0                     # na frente da cena, para iluminar as faces voltadas ao observador
+
+# --- Constantes do obstaculos.py (Maila) ---
+CHAO_Y = Y_CHAO
+OBSTACULO_RAIO = RAIO_ESFERA
+OBSTACULO_X_INICIO = X_SPAWN
+OBSTACULO_X_FIM = X_DESPAWN
+OBSTACULO_VEL_ROTACAO = math.degrees(VEL_JOGO / RAIO_ESFERA)  # graus/s, rolamento sem deslizar
+OBSTACULO_AMPLITUDE_QUICO = ALTURA_QUICADA
+OBSTACULO_FREQ_QUICO = 4.0
+OBSTACULO_INTERVALO_MIN = 1.3   # segundos entre esferas
+OBSTACULO_INTERVALO_MAX = 2.3

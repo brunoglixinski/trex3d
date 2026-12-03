@@ -44,6 +44,8 @@ CACTOS = [((-9.0, 0.0, -2.0), 0.8), ((-3.0, 0.0, -2.5), 1.3),
 
 jogo = Jogo()
 
+fonte = pygame.font.SysFont(None, 28)
+
 while rodando:
     dt = relogio.tick(FPS) / 1000.0     # segundos desde o quadro anterior
 
@@ -68,10 +70,12 @@ while rodando:
     desenha_objeto(tela, malha_chao, M_chao, T, o, MAT_CHAO, pos_luz)
     for pos, esc in CACTOS:
         desenha_cacto(tela, malha_cubo, pos, esc, T, o, MAT_CACTO, pos_luz)
-    for ob in jogo.obstaculos:
-        M_ob = matriz_modelo((ob["x"], ob["y"], 0), ob["angulo"])
+    for ob in jogo.gerenciador.obstaculos:
+        M_ob = matriz_modelo(ob.posicao, ob.rot_z)
         desenha_objeto(tela, malha_esfera, M_ob, T, o, MAT_ESFERA, pos_luz)
     desenha_objeto(tela, malha_cubo, M_cubo, T, o, MAT_CUBO, pos_luz)
+
+    tela.blit(fonte.render(f"HI {jogo.pontuacao.recorde:05d}  {jogo.pontuacao.valor:05d}", True, (60, 60, 60)), (LARGURA - 200, 10))
 
     pygame.display.flip()
 
