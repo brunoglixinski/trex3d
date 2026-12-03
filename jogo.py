@@ -1,9 +1,11 @@
 from config import VEL_SALTO, GRAVIDADE, X_CUBO, LADO_CUBO
 from stubs_maila import Sol, atualizar_obstaculos, colide_cubo_esfera # trocar pelos arquivos da maila quando possivel
+from pontuacao import Pontuacao
 
 class Jogo:
     def __init__(self):
         self.sol = Sol()
+        self.pontuacao = Pontuacao()
         self.reinicia()
 
     def reinicia(self):
@@ -11,6 +13,7 @@ class Jogo:
         self.y = 0.0
         self.vy = 0.0
         self.obstaculos = []
+        self.pontuacao.reinicia()
 
     def espaco(self):
         if self.estado == "inicio" or self.estado == "fim":
@@ -23,6 +26,7 @@ class Jogo:
         self.sol.atualizar(dt)
         if self.estado != "jogando":
             return
+        self.pontuacao.atualizar(dt)
         if self.y > 0.0 or self.vy > 0.0:
             self.vy -= GRAVIDADE * dt
             self.y += self.vy * dt
