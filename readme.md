@@ -137,4 +137,4 @@ O arquivo gerado fica na pasta `dist/`.
 
 ## 8. Observações
 
-O relatório técnico acompanha a entrega. Foi utilizada uma ferramenta de IA como apoio (explicação de conceitos, revisão de trechos e redação da documentação), com autorização do professor da disciplina, conforme descrito no relatório.
+O relatório técnico acompanha a entrega.
