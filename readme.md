@@ -112,14 +112,7 @@ python main.py
 
 ## 6. Sobre o executável
 
-A aplicação é entregue como código-fonte executado pelo interpretador Python, com as instruções acima. Caso seja necessário um executável, ele pode ser gerado no sistema em que será usado (um executável do Windows não roda no Linux):
-
-```bash
-pip install pyinstaller
-pyinstaller --onefile --noconsole main.py
-```
-
-O arquivo gerado fica na pasta `dist/`.
+Foi gerado para rodar no linux
 
 ---
 
